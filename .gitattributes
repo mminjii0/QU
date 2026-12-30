@@ -1,0 +1,4 @@
+# 줄바꿈은 LF 로 고정 (Windows 에서 옮겨 와도 CRLF 차이가 생기지 않게)
+* text=auto eol=lf
+*.zip binary
+*.parquet binary

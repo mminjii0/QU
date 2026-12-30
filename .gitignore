@@ -1,0 +1,29 @@
+# 원자료·처리 데이터·분석 산출물은 저장소에 올리지 않는다 (용량·데이터 라이선스)
+*.zip
+processed/
+processed_*/
+analysis/
+premium_check/
+__pycache__/
+.pytest_cache/
+.superpowers/
+.venv/
+# 참고 논문 원문 (저작권, 커밋하지 않음): 이 파일 하나만
+From Constituents to Index_ Interpretable Price Movement Prediction via Cross-Asset Order Flow.pdf
+# Phase 2 실행 산출물 (위의 analysis/ 가 이미 포함하지만 계획 Task 9 Step 7 의 의도를 명시)
+analysis/phase2/models/
+analysis/phase2/dev_predictions/
+analysis/phase2/test_predictions/
+analysis/phase2/trades/
+analysis/phase2/bootstrap/
+analysis/phase2/logs/
+analysis/phase2/runs/
+analysis/phase2/TEST_OPENED.json
+
+# 공개 저장소용 추가
+*.bundle
+.omc/
+logs_local/
+*.hwpx
+*.pdf
+__pycache__/

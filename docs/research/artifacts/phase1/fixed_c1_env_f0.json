@@ -1,0 +1,89 @@
+{
+ "git_commit": "1055be123bca3130717b69ac9d0d34261e84d405",
+ "git_dirty": false,
+ "host": "fai001",
+ "python": "3.12.3",
+ "device": "cpu",
+ "cpu_count": 56,
+ "threads_env": {
+  "OMP_NUM_THREADS": "8",
+  "OPENBLAS_NUM_THREADS": "8",
+  "MKL_NUM_THREADS": "8",
+  "CUDA_VISIBLE_DEVICES": ""
+ },
+ "versions": {
+  "lightgbm": "4.7.0",
+  "numpy": "2.5.4",
+  "pandas": "3.1.0",
+  "sklearn": "1.8.0",
+  "scipy": "1.18.1"
+ },
+ "spec": "fixed_c1",
+ "params": {
+  "lgbm": {
+   "n_estimators": 300,
+   "learning_rate": 0.05,
+   "num_leaves": 31,
+   "colsample_bytree": 0.5,
+   "subsample": 0.8,
+   "subsample_freq": 1,
+   "min_child_samples": 200,
+   "random_state": 0,
+   "n_jobs": 8,
+   "verbose": -1
+  },
+  "ridge": {
+   "alpha": 1.0
+  }
+ },
+ "feature_sets": {
+  "M00": [
+   "HIST",
+   "ETF",
+   "COFI"
+  ],
+  "M10": [
+   "HIST",
+   "ETF",
+   "COFI",
+   "CQI"
+  ],
+  "M01": [
+   "HIST",
+   "ETF",
+   "COFI",
+   "CTRADE"
+  ],
+  "M11": [
+   "HIST",
+   "ETF",
+   "COFI",
+   "CQI",
+   "CTRADE"
+  ]
+ },
+ "target_kind": "simple",
+ "args": {
+  "stage": "development",
+  "models": [
+   "ridge",
+   "lgbm"
+  ],
+  "horizons": [
+   10,
+   30
+  ],
+  "stride": 2,
+  "sets": [
+   "M00",
+   "M10",
+   "M01",
+   "M11"
+  ],
+  "folds": [
+   0
+  ],
+  "out": "fixed_c1",
+  "summarize": false
+ }
+}

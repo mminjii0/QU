@@ -1,0 +1,38 @@
+{
+ "git_commit": "a80995863ab3a562f8973aa1e3301ed38522e089",
+ "git_dirty": false,
+ "host": "fai001",
+ "python": "3.12.3",
+ "device": "cpu",
+ "cpu_count": 56,
+ "threads_env": {
+  "OMP_NUM_THREADS": "8",
+  "OPENBLAS_NUM_THREADS": "8",
+  "MKL_NUM_THREADS": "8",
+  "CUDA_VISIBLE_DEVICES": ""
+ },
+ "versions": {
+  "lightgbm": "4.7.0",
+  "numpy": "2.5.4",
+  "pandas": "3.1.0",
+  "sklearn": "1.8.0",
+  "scipy": "1.18.1"
+ },
+ "lgbm_params": {
+  "n_estimators": 300,
+  "learning_rate": 0.05,
+  "num_leaves": 31,
+  "colsample_bytree": 0.5,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "min_child_samples": 200,
+  "random_state": 0,
+  "n_jobs": 8,
+  "verbose": -1
+ },
+ "commands": {
+  "b3": "run_baselines.py --tasks B --futures --folds 0 --groups G0 G0+G1 G0+G1+G2 G0+G3 G0+G1+G3 G0+G1+G2+G3 --out phase1/retrain_b3_f0",
+  "m3": "run_baselines.py --tasks B --direct --models lgbm --folds 0 --groups G0+G1+G2 --out phase1/retrain_m3_f0"
+ },
+ "original_b3_threads_note": "original b3 run (run_v3.sh) had LightGBM n_jobs=8 but uncapped BLAS threads for linear"
+}
